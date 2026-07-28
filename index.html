@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Solar Guys - Digital Presence Audit</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --ink:#e6edf3; --mut:#9aa7b4;
+    --line:#2a3340; --accent:#f5a623; --good:#3fb950; --warn:#d29922;
+    --bad:#f85149; --gradF:#f85149; --gradD:#e8702a; --gradC:#d29922; --gradB:#3fb950; --gradA:#2ea043;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--mut);font-weight:600}
+
+  header{padding:46px 0 28px;border-bottom:1px solid var(--line);
+    background:radial-gradient(1200px 400px at 70% -10%,rgba(245,166,35,.18),transparent)}
+  h1{font-size:30px;font-weight:800;margin:10px 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--mut);font-size:15px}
+
+  .hero{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center;margin:34px 0 8px}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}}
+  .gradecard{background:linear-gradient(160deg,#2a2110,#1c2330);border:1px solid var(--line);
+    border-radius:18px;padding:26px;text-align:center;position:relative;overflow:hidden}
+  .gradecard:before{content:"";position:absolute;inset:0;
+    background:radial-gradient(300px 160px at 50% 0,rgba(245,166,35,.24),transparent)}
+  .bigletter{font-size:96px;font-weight:900;line-height:1;color:var(--gradB);position:relative;
+    text-shadow:0 0 40px rgba(63,185,80,.4)}
+  .score100{font-size:18px;color:var(--mut);margin-top:6px;position:relative}
+  .heroread h2{font-size:21px;font-weight:800;margin-bottom:10px}
+  .heroread p{color:var(--mut);font-size:15.5px}
+  .heroread .tag{display:inline-block;margin-top:14px;padding:6px 12px;border:1px solid var(--line);
+    border-radius:999px;font-size:13px;color:var(--ink);background:var(--panel)}
+
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  .h{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:18px}
+
+  .flag{background:linear-gradient(160deg,#2a1512,#1c2330);border:1px solid #7a3025;border-radius:14px;padding:22px}
+  .flag .flabel{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--bad);font-weight:800;margin-bottom:8px}
+  .flag p{color:var(--mut);font-size:14.5px}
+  .flag p+p{margin-top:10px}
+  .flag code{background:#0b0f15;border:1px solid var(--line);border-radius:5px;padding:2px 7px;
+    font-size:13px;color:#ffcf8a;font-family:ui-monospace,monospace}
+  .quoteblock{background:#0b0f15;border:1px solid var(--line);border-left:3px solid var(--warn);
+    border-radius:8px;padding:14px 16px;margin:14px 0;font-size:14px;color:#c9d3dd;font-style:italic}
+
+  .plat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+  @media(max-width:760px){.plat{grid-template-columns:1fr}}
+  .pcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .pcard .pname{font-weight:800;font-size:15px;margin-bottom:4px}
+  .pcard .pdet{font-size:12.5px;color:var(--mut);margin-bottom:9px}
+  .pcard .pshow{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;display:inline-block}
+  .pshow.no{background:rgba(248,81,73,.15);color:#ff9d96}
+  .pshow.part{background:rgba(210,153,34,.16);color:#e3bb56}
+  .pshow.yes{background:rgba(63,185,80,.15);color:#7ee29a}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .row{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+    display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+  .rname{font-weight:600;font-size:15px}
+  .bar{height:7px;background:#0b0f15;border-radius:99px;margin-top:9px;overflow:hidden}
+  .fill{height:100%;border-radius:99px}
+  .badge{font-weight:800;font-size:15px;min-width:46px;height:46px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;color:#0d1117}
+  .gF{background:var(--gradF)}.gD{background:var(--gradD)}.gC{background:var(--gradC)}
+  .gB{background:var(--gradB);color:#06210f}.gA{background:var(--gradA);color:#06210f}
+  .sc{font-size:12px;color:var(--mut);margin-top:3px}
+
+  .opp{background:linear-gradient(160deg,#0f2417,#161b22);border:1px solid #1f6f3a;border-radius:14px;padding:22px}
+  .opp .num{font-size:22px;font-weight:900;color:var(--good)}
+  .opp p{color:var(--mut);font-size:14px;margin-top:10px}
+  .maths{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+  @media(max-width:820px){.maths{grid-template-columns:1fr 1fr}}
+  .mcard{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
+  .mcard .mlab{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}
+  .mcard .mbig{font-size:24px;font-weight:900;margin:6px 0 2px}
+  .mcard .mbig.g{color:var(--good)}
+  .mcard .msub{font-size:12px;color:var(--mut)}
+
+  ul.road{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:760px){ul.road{grid-template-columns:1fr}}
+  ul.road li{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:8px;padding:11px 14px;font-size:14.5px}
+  .road2 li{border-left-color:var(--good)}
+
+  .note{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:20px 22px}
+  .note h4{font-size:15px;margin-bottom:10px}
+  .note p{font-size:14.5px;color:var(--mut)}
+  .note p+p{margin-top:10px}
+
+  .cta{text-align:center;padding:40px 0 56px}
+  .cta h2{font-size:22px;font-weight:800;margin-bottom:8px}
+  .cta p{color:var(--mut);font-size:15px}
+  footer{color:var(--mut);font-size:12.5px;text-align:center;padding:22px 0 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Digital Presence Audit</div>
+    <h1>The Solar Guys</h1>
+    <div class="sub">Gillette, WY &amp; the Northern Plains &nbsp;&middot;&nbsp; Prepared for Devon Brown &nbsp;&middot;&nbsp; Turning Word Of Mouth Into A System</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="gradecard">
+      <div class="eyebrow" style="position:relative">Overall Grade</div>
+      <div class="bigletter">B-</div>
+      <div class="score100">68 / 100</div>
+    </div>
+    <div class="heroread">
+      <h2>A genuinely good solar company, with real installs and real reviews, that grows entirely by waiting for the phone to ring.</h2>
+      <p>Seventy-plus installs since 2022, a five-star reputation, in-house engineering and a 25-year warranty. The work and the trust are already there, which is rare. What is missing is a way to <b>create</b> demand instead of waiting for it, and a system to catch and convert the demand you do get before it goes cold. Right now the whole engine is word of mouth, and word of mouth has no volume dial.</p>
+      <span class="tag">No demand engine &nbsp;&bull;&nbsp; No instant lead capture &nbsp;&bull;&nbsp; Reviews doing their work off-site</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="h">Flagged Finding</div>
+    <div class="flag">
+      <div class="flabel">Your Entire Growth Engine Is Word Of Mouth, And You Cannot Turn It Up</div>
+      <p>Referrals are the best leads there are, and yours clearly work. But they share one fatal flaw for a growing installer: <b>you cannot switch them on when you want more.</b> When the calendar is full you have too much, when it is light you have nothing, and there is no lever in between.</p>
+      <p>Solar has real, searchable demand right now, people typing <code>solar installer near me</code>, people whose power bill just jumped, people looking at their neighbor's new panels. None of that demand is being captured, because there is <b>no ad presence, no lead funnel, and no way to be the first name a homeowner finds.</b> You are letting other installers take the searching customer while you wait for the referred one.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="h">Second Finding</div>
+    <div class="flag" style="border-color:#6a5520;background:linear-gradient(160deg,#251f10,#1c2330)">
+      <div class="flabel" style="color:var(--warn)">Solar Is A Speed-To-Lead Game, And There Is No Instant Capture</div>
+      <p>In solar, the installer who responds first wins the deal far more often than the cheapest or the best. A homeowner requesting quotes usually contacts several companies, and the one who replies in minutes gets the appointment. The one who replies tomorrow gets a "we already booked someone."</p>
+      <p>Your site has quote buttons, but the path is <code>fill out a form and wait</code>. There is no instant response, no quick savings estimate, no way for a lead to feel handled the second they raise their hand. That gap is quietly handing warm, high-intent leads to whoever answers faster.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="h">Third Finding</div>
+    <div class="flag" style="border-color:#6a5520;background:linear-gradient(160deg,#251f10,#1c2330)">
+      <div class="flabel" style="color:var(--warn)">Your Reviews Are Your Best Asset And They Live Everywhere Except Your Funnel</div>
+      <div class="plat">
+        <div class="pcard">
+          <div class="pname">The reputation</div>
+          <div class="pdet">Five-star rating, dozens of reviews, 98% satisfaction.</div>
+          <div class="pshow yes">Genuinely strong</div>
+        </div>
+        <div class="pcard">
+          <div class="pname">Where it lives</div>
+          <div class="pdet">Spread across Birdeye, EnergySage and other sites.</div>
+          <div class="pshow part">Scattered off-site</div>
+        </div>
+        <div class="pcard">
+          <div class="pname">Where it should work</div>
+          <div class="pdet">On your own page, next to every call to action.</div>
+          <div class="pshow no">Not built into the funnel</div>
+        </div>
+      </div>
+      <p>A stack of five-star reviews and a 98% satisfaction rate is exactly what a nervous homeowner needs to see before committing to a five-figure roof decision. Right now that proof is scattered across review platforms rather than front and center on your own site, wrapped around the exact moment someone is deciding to book. The trust exists, it is just not doing its job where the sale actually happens.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="h">The Scorecard</div>
+    <div class="grid">
+      <div class="row"><div><div class="rname">Reviews &amp; Reputation</div><div class="bar"><div class="fill" style="width:92%;background:var(--gradA)"></div></div><div class="sc">Five-star rating, dozens of reviews, 98% satisfaction, genuinely top tier</div></div><div class="badge gA">A</div></div>
+      <div class="row"><div><div class="rname">Proof &amp; Results</div><div class="bar"><div class="fill" style="width:87%;background:var(--gradA)"></div></div><div class="sc">70+ installs, impact stats and a 25-year warranty, real credibility</div></div><div class="badge gA">A-</div></div>
+      <div class="row"><div><div class="rname">Engineering &amp; Service Depth</div><div class="bar"><div class="fill" style="width:84%;background:var(--gradB)"></div></div><div class="sc">In-house design, permits and load calcs, more than most installers</div></div><div class="badge gB">B+</div></div>
+      <div class="row"><div><div class="rname">Design &amp; Build</div><div class="bar"><div class="fill" style="width:79%;background:var(--gradB)"></div></div><div class="sc">Modern, professional site with clear service and location pages</div></div><div class="badge gB">B</div></div>
+      <div class="row"><div><div class="rname">Local Coverage</div><div class="bar"><div class="fill" style="width:72%;background:var(--gradC)"></div></div><div class="sc">Service-area pages across Wyoming and neighboring states</div></div><div class="badge gC">B-</div></div>
+      <div class="row"><div><div class="rname">Search &amp; AI Answers</div><div class="bar"><div class="fill" style="width:55%;background:var(--gradC)"></div></div><div class="sc">Not clearly structured to be the name found for solar in your area</div></div><div class="badge gC">C-</div></div>
+      <div class="row"><div><div class="rname">Speed-To-Lead Capture</div><div class="bar"><div class="fill" style="width:48%;background:var(--gradD)"></div></div><div class="sc">Form-and-wait only, no instant response or savings estimate</div></div><div class="badge gD">D+</div></div>
+      <div class="row"><div><div class="rname">Ads Readiness</div><div class="bar"><div class="fill" style="width:45%;background:var(--gradD)"></div></div><div class="sc">No ad presence, no conversion tracking, no dedicated funnel</div></div><div class="badge gD">D</div></div>
+      <div class="row"><div><div class="rname">CRM &amp; Follow-Up System</div><div class="bar"><div class="fill" style="width:42%;background:var(--gradD)"></div></div><div class="sc">No visible pipeline to move a lead from enquiry to install</div></div><div class="badge gD">D</div></div>
+      <div class="row"><div><div class="rname">Lead Generation Engine</div><div class="bar"><div class="fill" style="width:20%;background:var(--gradF)"></div></div><div class="sc">Entirely word of mouth, no way to create demand on demand</div></div><div class="badge gF">F</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="h">The Numbers Behind You</div>
+    <div class="opp">
+      <div class="num">You are not building trust from nothing. You are missing the machine that turns trust into booked installs on demand.</div>
+      <div class="maths">
+        <div class="mcard"><div class="mlab">Installs Since 2022</div><div class="mbig">70+</div><div class="msub">Your track record</div></div>
+        <div class="mcard"><div class="mlab">Satisfaction</div><div class="mbig">98%</div><div class="msub">Five-star rated</div></div>
+        <div class="mcard"><div class="mlab">Lead Engine</div><div class="mbig">Referrals</div><div class="msub">The one gap</div></div>
+        <div class="mcard"><div class="mlab">The Fix</div><div class="mbig g">A System</div><div class="msub">Leads to install</div></div>
+      </div>
+      <p style="margin-top:14px">The expensive part of growing a solar company is usually earning trust and proving you can do the work. You have already done both. This is not about fixing a broken business, it is about bolting a demand engine and a pipeline onto a good one, so the same referral-quality process runs whether or not anyone refers you this month. That is exactly the flow in the pipeline walkthrough: <b>leads in, qualified, tracked, and dispatched.</b></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="h">One Thing To Bring To The Call</div>
+    <div class="note">
+      <h4>Your average system size, and how many installs you could actually take on</h4>
+      <p>Two numbers make the plan real. First, roughly <b>what an average install is worth and how big a typical system is</b>, because that decides how much a new customer is worth and how hard we can bid to reach one. Second, <b>how many more installs a month you and your crews could genuinely handle</b>, because there is no point creating demand you cannot fulfill, and every installer has a real ceiling.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="h">Priority Roadmap - Build The Engine</div>
+    <ul class="road">
+      <li>Stand up a lead engine, ads plus Maps, so demand no longer depends on referrals</li>
+      <li>Add instant lead capture and a fast savings estimate, win on speed-to-lead</li>
+      <li>Surface your reviews and 98% satisfaction on your own site, next to the CTA</li>
+      <li>Add a CRM pipeline so no lead stalls between enquiry and install</li>
+      <li>Structure the site so Google and AI answer engines name you locally</li>
+      <li>Add conversion tracking so every dollar of ad spend is judged on booked jobs</li>
+    </ul>
+    <div class="h" style="margin-top:24px">Then - Turn It On</div>
+    <ul class="road road2">
+      <li>Qualify every lead automatically on homeowner, bill, roof and credit</li>
+      <li>Route won deals straight into a crew schedule, survey to switch-on</li>
+      <li>Turn every finished install into a fresh review, automatically</li>
+      <li>Scale ad spend to your real install capacity, no further</li>
+    </ul>
+  </section>
+
+  <div class="cta">
+    <h2>Real installs, real reviews, a 98% satisfaction rate, and a growth engine that is just "hope someone refers us."</h2>
+    <p>The company is clearly good. It is missing the system that turns that into installs you can count on.</p>
+  </div>
+
+</div>
+
+<footer>Prepared by Andrei Givero &middot; AG1 Consulting &nbsp;|&nbsp; andrei170.github.io/ag1</footer>
+</body>
+</html>
